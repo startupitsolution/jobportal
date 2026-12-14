@@ -1,0 +1,372 @@
+/* ============================================================
+   Naukri-style layout layer — compact job rows, filter rail,
+   hiring-category chips, job detail split layout.
+   Loaded last so it can refine the base design system.
+   ============================================================ */
+
+/* ── Naukri-style top header ─────────────────────────────── */
+.nk-header {
+    background: #fff;
+    border-bottom: 1px solid #E8EAF0;
+    position: sticky; top: 0; z-index: 1030;
+}
+.nk-header .navbar { min-height: 74px; padding-top: .4rem; padding-bottom: .4rem; }
+.nk-nav-link {
+    color: #33334d !important; font-weight: 600; font-size: .9rem !important;
+    padding: .45rem .7rem !important; border-radius: 8px;
+}
+.nk-nav-link:hover, .nk-nav-link.active { color: var(--primary) !important; background: #F3F4FF; }
+.nk-header .btn-login {
+    border: 1px solid var(--primary); color: var(--primary);
+    font-weight: 700; font-size: .85rem; padding: .4rem 1rem;
+}
+.nk-header .btn-login:hover { background: var(--primary); color: #fff; }
+.nk-header .btn-register {
+    background: var(--primary); color: #fff; font-weight: 700;
+    font-size: .85rem; padding: .45rem 1.1rem; border-radius: 8px;
+}
+.nk-header .btn-register:hover { background: var(--primary-dark, #1B3BDB); color: #fff; }
+
+/* ── Hero (Naukri "Find your dream job now") — centered light ── */
+.nk-hero {
+    position: relative; overflow: hidden;
+    background:
+        radial-gradient(ellipse 60% 70% at 50% 0%, rgba(113,56,237,.07), transparent 60%),
+        linear-gradient(180deg, #F7F6FF 0%, #FFFFFF 100%);
+    padding: 3.2rem 0 2.8rem;
+    text-align: center;
+}
+.nk-hero .container { position: relative; z-index: 2; }
+.nk-hero-main { max-width: 800px; margin: 0 auto; }
+.nk-hero-badge {
+    display: inline-flex; align-items: center; gap: .45rem;
+    background: #fff; border: 1px solid #E4E7EC; color: var(--primary);
+    font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+    text-transform: uppercase; padding: .4rem .85rem; border-radius: 30px;
+    box-shadow: var(--shadow-sm); margin-bottom: 1rem;
+}
+.nk-hero-badge i { font-size: .85rem; }
+.nk-hero-title {
+    font-size: clamp(1.75rem, 3.6vw, 2.9rem); font-weight: 800;
+    line-height: 1.15; letter-spacing: -.02em; color: #101828;
+}
+.nk-hero-sub {
+    color: #475467; font-size: 1.05rem; line-height: 1.65;
+    margin-top: .7rem;
+}
+/* Naukri-style unified pill search bar */
+.nk-search-wrap {
+    background: #fff; border: 1px solid #E4E7EC; border-radius: 999px;
+    padding: .35rem; box-shadow: 0 16px 44px rgba(16,17,61,.10);
+    margin: 1.9rem auto 0; max-width: 780px;
+    display: flex; align-items: center; gap: 0;
+}
+.nk-search-field {
+    flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: .55rem;
+    padding: 0 1.1rem; min-height: 52px;
+    transition: box-shadow .15s; background: transparent; border: none;
+}
+.nk-search-field + .nk-search-field { border-left: 1px solid #EEF0F6; }
+.nk-search-wrap:focus-within { border-color: var(--primary); box-shadow: 0 16px 44px rgba(36,71,245,.16); }
+.nk-search-field i { color: #98A2B3; font-size: 1rem; flex-shrink: 0; }
+.nk-search-field input, .nk-search-field select {
+    border: none; outline: none; flex: 1; font-size: .92rem; color: #101828;
+    background: transparent; min-width: 0; box-shadow: none !important;
+}
+.nk-search-field input::placeholder { color: #98A2B3; }
+select.nk-search-field { flex: 0 0 190px; cursor: pointer; padding-right: 2rem; }
+.nk-search-btn {
+    flex: 0 0 auto; background: var(--primary); color: #fff; border: none;
+    border-radius: 999px; padding: 0 2.1rem; font-weight: 700; font-size: .95rem;
+    cursor: pointer; transition: background .15s, transform .1s; min-height: 52px;
+    white-space: nowrap; margin-left: .35rem;
+}
+.nk-search-btn:hover { background: var(--primary-dark, #1B3BDB); }
+.nk-search-btn:active { transform: scale(.98); }
+/* Hero category chips — Naukri-style white cards */
+.nk-hero-chips {
+    margin-top: 2rem; display: flex; flex-wrap: wrap;
+    justify-content: center; gap: .8rem;
+}
+.nk-chip {
+    display: inline-flex; align-items: center; gap: .7rem;
+    background: #fff; border: 1px solid #EEF0F6; border-radius: 14px;
+    padding: .6rem 1rem .6rem .65rem; text-decoration: none;
+    font-weight: 700; font-size: .9rem; color: #101828;
+    box-shadow: 0 2px 8px rgba(16,17,61,.06);
+    transition: border-color .15s, box-shadow .2s, transform .15s;
+}
+.nk-chip:hover { border-color: var(--primary); box-shadow: 0 8px 22px rgba(36,71,245,.12); transform: translateY(-2px); color: #101828; }
+.nk-chip .ic {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    background: var(--accent); color: var(--accent-strong);
+    display: inline-flex; align-items: center; justify-content: center; font-size: .95rem;
+}
+.nk-chip > i.bi-chevron-right { color: #98A2B3; font-size: .8rem; }
+.nk-hero-cta { margin-top: 1.1rem; }
+.nk-cta-link {
+    display: inline-flex; align-items: center; gap: .4rem;
+    color: var(--primary); font-weight: 700; font-size: .92rem; text-decoration: none;
+}
+.nk-cta-link:hover { color: var(--primary-dark, #1B3BDB); }
+.nk-cta-link i { transition: transform .15s; }
+.nk-cta-link:hover i { transform: translateX(3px); }
+
+/* Right-side hero visual */
+.nk-hero-side { display: none; }
+.nk-hero-visual { position: relative; }
+/* Promo banner strip (admin-managed banners, shown below hero) */
+.nk-hero-banners { padding: 1.4rem 0 2rem; background: #fff; }
+.nk-hero-img {
+    width: 100%; height: auto; border-radius: 20px;
+    object-fit: cover; aspect-ratio: 5/1; max-height: 230px;
+    box-shadow: 0 18px 48px rgba(36,71,245,.14);
+    border: 1px solid rgba(255,255,255,.8);
+}
+/* Stacked banner slider */
+.nk-hero-slides {
+    position: relative; aspect-ratio: 5/4; border-radius: 20px;
+    overflow: hidden; box-shadow: 0 24px 60px rgba(36,71,245,.18);
+    border: 1px solid rgba(255,255,255,.8); background: #EEF2FF;
+}
+.nk-hero-slides-wide { aspect-ratio: 5/1; max-height: 230px; box-shadow: 0 18px 48px rgba(36,71,245,.14); }
+.nk-hero-slide {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center; opacity: 0;
+    transition: opacity .7s ease;
+}
+.nk-hero-slide.active { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+    .nk-hero-slide { transition: none; }
+}
+/* Sponsored promo slides — dark left panel over banner image (Naukri-style) */
+.nk-promo-slider { position: relative; aspect-ratio: 5/1; max-height: 230px; border-radius: 20px; overflow: hidden; box-shadow: 0 18px 48px rgba(16,17,61,.18); }
+.nk-promo-slide {
+    position: absolute; inset: 0; background-size: cover; background-position: center right;
+    transform: translateX(-100%); transition: transform .65s ease; background-color: #10113D;
+    will-change: transform; pointer-events: none;
+}
+.nk-promo-slide.active { transform: translateX(0); z-index: 2; pointer-events: auto; }
+.nk-promo-slide.exit { transform: translateX(100%); z-index: 1; pointer-events: none; }
+.nk-promo-slide::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(10,11,46,.95) 0%, rgba(10,11,46,.82) 32%, rgba(10,11,46,.35) 60%, rgba(10,11,46,0) 82%);
+}
+.nk-promo-inner {
+    position: relative; z-index: 2; height: 100%; color: #fff;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding: 1.6rem 55% 1.6rem 2.2rem;
+}
+.nk-promo-brand { display: flex; align-items: center; gap: .6rem; margin-bottom: .9rem; }
+.nk-promo-brand .pl {
+    width: 38px; height: 38px; border-radius: 10px; background: #fff; color: var(--primary);
+    font-weight: 800; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center;
+}
+.nk-promo-brand .pn { font-size: .85rem; font-weight: 700; color: #fff; }
+.nk-promo-title { font-size: clamp(1.05rem, 2.3vw, 1.55rem); font-weight: 800; color: #fff; line-height: 1.3; margin: 0; }
+.nk-promo-btn {
+    margin-top: 1.1rem; border: 1.5px solid rgba(255,255,255,.9); color: #fff;
+    font-weight: 700; font-size: .82rem; padding: .42rem 1.25rem; border-radius: 999px;
+    text-decoration: none; transition: .15s; display: inline-block;
+}
+.nk-promo-btn:hover { background: #fff; color: #10113D; }
+@media (prefers-reduced-motion: reduce) {
+    .nk-promo-slide { transition: none; }
+}
+@media (max-width: 991.98px) {
+    .nk-promo-slider { aspect-ratio: 16/7; }
+    .nk-promo-inner { padding: 1.2rem 45% 1.2rem 1.4rem; }
+}
+@media (max-width: 575.98px) {
+    .nk-promo-slider { aspect-ratio: 16/9; border-radius: 16px; }
+    .nk-promo-slide::before { background: linear-gradient(90deg, rgba(10,11,46,.92) 0%, rgba(10,11,46,.6) 55%, rgba(10,11,46,.25) 100%); }
+    .nk-promo-inner { padding: 1rem 30% 1rem 1.1rem; }
+    .nk-promo-brand .pl { width: 30px; height: 30px; font-size: .8rem; }
+    .nk-promo-brand { margin-bottom: .6rem; }
+    .nk-promo-btn { margin-top: .8rem; font-size: .75rem; padding: .35rem 1rem; }
+}
+.nk-hero-dots {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; z-index: 3;
+}
+.nk-hero-dots .dot {
+    width: 7px; height: 7px; border-radius: 50%; border: 1px solid rgba(0,0,0,.08);
+    background: rgba(255,255,255,.7); padding: 0; cursor: pointer;
+    transition: width .25s, background .25s;
+}
+.nk-hero-dots .dot.active { background: var(--primary); width: 18px; border-radius: 4px; }
+.nk-hero-dots .dot:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 991.98px) {
+    .nk-hero-slides-wide { aspect-ratio: 16/7; }
+    .nk-hero-img { aspect-ratio: 16/7; }
+}
+@media (max-width: 575.98px) {
+    .nk-hero { padding: 2rem 0 2.2rem; }
+    .nk-hero-banners { padding: 1rem 0 1.4rem; }
+    .nk-hero-slides { aspect-ratio: 16/10; border-radius: 16px; }
+    /* Search pill → stacked card */
+    .nk-search-wrap { flex-direction: column; border-radius: 20px; padding: .6rem; gap: .35rem; align-items: stretch; }
+    .nk-search-field { width: 100%; min-height: 48px; flex: none; border: 1px solid #EEF0F6 !important; border-radius: 12px; padding: 0 .9rem; }
+    select.nk-search-field { flex: none; }
+    .nk-search-btn { width: 100%; margin: .15rem 0 0; border-radius: 12px; min-height: 48px; }
+    .nk-chip { padding: .55rem .9rem .55rem .6rem; font-size: .85rem; }
+    .nk-chip .ic { width: 30px; height: 30px; font-size: .85rem; }
+}
+
+/* ── "Jobs for you" Naukri list rows ─────────────────────── */
+.nk-jobs-section { padding: 1.6rem 0 2.4rem; }
+.nk-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; flex-wrap: wrap; }
+.nk-section-title { font-size: 1.35rem; font-weight: 800; color: #101828; margin: 0; }
+.nk-section-sub { color: #667085; font-size: .88rem; margin-top: .15rem; }
+.nk-jobs-list { display: flex; flex-direction: column; }
+.nk-job-row {
+    display: flex; align-items: stretch; gap: .6rem;
+    padding: .95rem 1.1rem; background: #fff;
+    border: 1px solid #E8EAF0; border-radius: 12px; margin-bottom: .6rem;
+    transition: border-color .15s, box-shadow .2s;
+}
+.nk-job-row:hover { border-color: var(--primary); box-shadow: 0 6px 20px rgba(36,71,245,.1); }
+.nk-job-row-link {
+    flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; color: inherit;
+}
+.nk-job-logo {
+    width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+    background: var(--gradient-soft); display: flex; align-items: center;
+    justify-content: center; overflow: hidden; border: 1px solid #EEF0F6;
+}
+.nk-job-logo img { width: 100%; height: 100%; object-fit: contain; padding: 6px; background: #fff; }
+.nk-job-logo .ini {
+    width: 100%; height: 100%; display: flex; align-items: center;
+    justify-content: center; color: #fff; font-weight: 800; font-size: 1.15rem;
+}
+.nk-job-main { flex: 1 1 auto; min-width: 0; }
+.nk-job-title {
+    font-weight: 700; font-size: .98rem; color: #101828;
+    display: inline-flex; align-items: center; gap: .35rem; flex-wrap: wrap;
+}
+.nk-job-title:hover { color: var(--primary); }
+.nk-job-title .verified { color: var(--primary); font-size: .9rem; }
+.nk-job-sub { font-size: .84rem; color: #667085; margin-top: .15rem; display: flex; flex-wrap: wrap; gap: .15rem .8rem; }
+.nk-job-sub span { display: inline-flex; align-items: center; gap: .3rem; white-space: nowrap; }
+.nk-job-sub i { font-size: .78rem; }
+.nk-job-side { flex-shrink: 0; text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; }
+.nk-job-salary { font-weight: 800; font-size: .9rem; color: #067647; white-space: nowrap; }
+.nk-job-tags { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: flex-end; }
+.nk-tag {
+    font-size: .72rem; font-weight: 600; padding: .18rem .55rem; border-radius: 6px;
+    background: #F2F4F7; color: #475467; white-space: nowrap;
+}
+.nk-tag.remote { background: #ECFDF3; color: #067647; }
+.nk-tag.fresher { background: #FFF4E5; color: #B54708; }
+.nk-tag.intern { background: #F4F3FF; color: #5925DC; }
+.nk-tag.featured { background: linear-gradient(135deg,#F59E0B,#EF4444); color: #fff; }
+.nk-job-time { font-size: .75rem; color: #98A2B3; white-space: nowrap; }
+.nk-job-actions { display: flex; gap: .4rem; flex-shrink: 0; }
+.nk-save-btn {
+    width: 34px; height: 34px; border-radius: 9px; border: 1px solid #E4E7EC;
+    align-self: center; flex-shrink: 0;
+    background: #fff; color: #667085; display: inline-flex; align-items: center;
+    justify-content: center; cursor: pointer; transition: .15s; text-decoration: none;
+}
+.nk-save-btn:hover, .nk-save-btn.saved { color: var(--primary); border-color: var(--primary); background: #F3F4FF; }
+.nk-apply-mini {
+    background: var(--primary); color: #fff; border: none; border-radius: 8px;
+    padding: .42rem .9rem; font-size: .8rem; font-weight: 700; cursor: pointer;
+    white-space: nowrap; transition: .15s; text-decoration: none; display: inline-block;
+}
+.nk-apply-mini:hover { background: var(--primary-dark, #1B3BDB); color: #fff; }
+@media (max-width: 767.98px) {
+    .nk-job-row { padding: .85rem .9rem; }
+    .nk-job-row-link { flex-wrap: wrap; gap: .7rem .9rem; }
+    .nk-job-side { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; }
+    .nk-job-tags { justify-content: flex-start; }
+}
+
+/* ── Hiring categories chips (Naukri "Top companies hiring") ── */
+.nk-hiring-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .7rem; }
+.nk-hiring-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+    background: #fff; border: 1px solid #E8EAF0; border-radius: 12px;
+    padding: .8rem 1rem; text-decoration: none; color: inherit; transition: .15s;
+}
+.nk-hiring-chip:hover { border-color: var(--primary); box-shadow: 0 4px 14px rgba(36,71,245,.1); transform: translateY(-2px); }
+.nk-hiring-chip .nm { font-weight: 700; font-size: .88rem; color: #101828; }
+.nk-hiring-chip .ct { font-size: .75rem; color: #667085; font-weight: 600; white-space: nowrap; }
+.nk-hiring-chip .ct b { color: var(--primary); }
+
+/* ── Filter rail (Naukri left sidebar) ───────────────────── */
+.nk-layout { display: grid; grid-template-columns: 250px 1fr; gap: 1.4rem; align-items: start; }
+.nk-filters {
+    background: #fff; border: 1px solid #E8EAF0; border-radius: 14px;
+    padding: 1rem; position: sticky; top: 84px;
+    max-height: calc(100vh - 100px); overflow-y: auto;
+}
+.nk-filters h6 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: #667085; font-weight: 700; margin: 0 0 .7rem; }
+.nk-fgroup { margin-bottom: 1.1rem; padding-bottom: 1.1rem; border-bottom: 1px solid #F0F1F7; }
+.nk-fgroup:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.nk-fgroup label, .nk-fcheck {
+    display: flex; align-items: center; gap: .55rem; font-size: .86rem;
+    color: #344054; padding: .28rem 0; cursor: pointer; margin: 0;
+}
+.nk-fcheck input { accent-color: var(--primary); width: 15px; height: 15px; }
+.nk-fgroup .form-control, .nk-fgroup .form-select {
+    font-size: .84rem; padding: .4rem .6rem; border-radius: 8px;
+}
+.nk-filter-toggle { display: none; }
+@media (max-width: 991.98px) {
+    .nk-layout { grid-template-columns: 1fr; }
+    .nk-filter-toggle {
+        display: inline-flex; align-items: center; gap: .4rem;
+        background: #fff; border: 1px solid #E4E7EC; border-radius: 9px;
+        padding: .45rem .9rem; font-size: .85rem; font-weight: 600; color: #344054;
+        cursor: pointer; margin-bottom: .9rem;
+    }
+    .nk-filters {
+        position: static; max-height: none; display: none;
+        margin-bottom: 1rem;
+    }
+    .nk-filters.open { display: block; }
+}
+.nk-results-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: .8rem; margin-bottom: .9rem; flex-wrap: wrap;
+}
+.nk-results-count { font-size: .9rem; color: #667085; font-weight: 600; }
+.nk-results-count b { color: #101828; }
+.nk-sort { display: flex; align-items: center; gap: .5rem; font-size: .85rem; color: #667085; }
+.nk-sort select { font-size: .84rem; padding: .35rem .6rem; border-radius: 8px; border: 1px solid #E4E7EC; }
+
+/* ── Job detail Naukri-style ─────────────────────────────── */
+.nk-jd-layout { display: grid; grid-template-columns: 1fr 340px; gap: 1.4rem; align-items: start; }
+.nk-jd-card {
+    background: #fff; border: 1px solid #E8EAF0; border-radius: 14px;
+    padding: 1.4rem; margin-bottom: 1.1rem;
+}
+.nk-jd-card h5 { font-size: .95rem; font-weight: 800; color: #101828; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+.nk-jd-card h5 i { color: var(--primary); }
+.nk-jd-desc { font-size: .92rem; line-height: 1.75; color: #344054; }
+.nk-jd-desc ul, .nk-jd-desc ol { padding-left: 1.2rem; }
+.nk-jd-desc li { margin-bottom: .3rem; }
+.nk-jd-keyrow {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: .8rem; margin-bottom: 1rem;
+}
+.nk-jd-key {
+    background: #F8F9FC; border: 1px solid #EEF0F6; border-radius: 10px;
+    padding: .7rem .9rem;
+}
+.nk-jd-key .k { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: #98A2B3; font-weight: 700; }
+.nk-jd-key .v { font-size: .88rem; font-weight: 700; color: #101828; margin-top: .15rem; }
+.nk-jd-apply {
+    position: sticky; top: 84px;
+}
+.nk-jd-apply .nk-jd-card { margin-bottom: 0; }
+@media (max-width: 991.98px) {
+    .nk-jd-layout { grid-template-columns: 1fr; }
+    .nk-jd-apply { position: static; }
+}
+
+/* ── Section band (light) ────────────────────────────────── */
+.nk-band { background: #fff; }
+.nk-band-alt { background: #F8F9FC; }

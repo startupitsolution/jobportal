@@ -1,0 +1,15 @@
+/* ============================================================
+   JobPortal Design System — entry point
+   Modular architecture: parts/ are @import'ed in cascade order.
+   Edit the individual part files, not this manifest.
+   ============================================================ */
+@import url('parts/tokens.css');
+@import url('parts/base.css');
+@import url('parts/website-core.css');
+@import url('parts/dashboard.css');
+@import url('parts/utilities.css');
+@import url('parts/website-footer.css');
+@import url('parts/dashboard-responsive.css');
+@import url('parts/website-components.css');
+@import url('parts/interactions.css');
+@import url('parts/naukri.css');

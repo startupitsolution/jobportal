@@ -1,0 +1,6 @@
+@extends('errors.layout')
+@section('title', 'Access Denied')
+@section('code', '403')
+@section('icon', 'bi-shield-lock')
+@section('heading', 'Access Denied')
+@section('message', 'You do not have permission to view this page. If you believe this is a mistake, please contact support.')

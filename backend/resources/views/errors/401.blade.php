@@ -1,0 +1,6 @@
+@extends('errors.layout')
+@section('title', 'Sign In Required')
+@section('code', '401')
+@section('icon', 'bi-lock')
+@section('heading', 'Sign In Required')
+@section('message', 'Please sign in to continue. You need to be logged in to view this page.')

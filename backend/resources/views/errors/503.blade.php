@@ -1,0 +1,6 @@
+@extends('errors.layout')
+@section('title', 'Maintenance')
+@section('code', '503')
+@section('icon', 'bi-cone-striped')
+@section('heading', 'Under Maintenance')
+@section('message', 'We are performing scheduled maintenance to serve you better. We will be back shortly — thanks for your patience.')

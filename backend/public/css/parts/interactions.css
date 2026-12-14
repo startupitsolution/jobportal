@@ -1,0 +1,111 @@
+/* ============================================================
+   Interactions, motion & accessibility (WCAG 2.2 AA helpers)
+   ============================================================ */
+
+/* ── Skip link (keyboard users) ───────────────────────── */
+.skip-link {
+    position: absolute; left: -9999px; top: 0; z-index: 2000;
+    background: var(--primary); color: #fff; padding: .7rem 1.2rem;
+    border-radius: 0 0 10px 0; font-weight: 600;
+}
+.skip-link:focus { left: 0; }
+
+/* ── Visible keyboard focus ───────────────────────────── */
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+a:focus-visible, button:focus-visible, .btn:focus-visible,
+.form-control:focus-visible, .form-select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* ── Micro-interactions ───────────────────────────────── */
+.btn { transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.card, .job-card, .company-card, .candidate-card, .template-card,
+.resume-card, .blog-card, .testimonial-card {
+    transition: transform .22s ease, box-shadow .25s ease, border-color .2s ease;
+}
+.job-card:hover, .company-card:hover, .candidate-card:hover,
+.template-card:hover, .resume-card:hover, .blog-card:hover {
+    transform: translateY(-4px);
+}
+.category-card, .industry-chip, .city-chip, .keyword-chip {
+    transition: transform .18s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+.category-card:hover, .industry-chip:hover, .city-chip:hover, .keyword-chip:hover {
+    transform: translateY(-2px);
+}
+.sidebar-link, .nav-link { transition: background-color .18s ease, color .18s ease; }
+.dropdown-menu { animation: dropdownIn .16s ease; }
+@keyframes dropdownIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.modal.fade .modal-dialog { transition: transform .2s ease, opacity .2s ease; }
+.toast { animation: toastIn .25s ease; }
+@keyframes toastIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Save-job pop feedback */
+.save-btn.pop i { animation: savePop .35s ease; }
+@keyframes savePop {
+    0% { transform: scale(.4); } 60% { transform: scale(1.35); } 100% { transform: scale(1); }
+}
+
+/* Filter checkbox/radio polish */
+.filter-check input { accent-color: var(--primary); }
+.form-check-input:focus { border-color: var(--primary); box-shadow: 0 0 0 .2rem rgba(36,71,245,.18); }
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 .2rem rgba(36,71,245,.15);
+}
+
+/* Active nav indicator (website header) */
+.site-header .nav-link.active { position: relative; }
+.site-header .nav-link.active::after {
+    content: ''; position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%);
+    width: 18px; height: 3px; border-radius: 3px; background: var(--primary);
+}
+
+/* ── Skeleton loaders ─────────────────────────────────── */
+.skeleton {
+    background: linear-gradient(90deg, #EEF0FC 25%, #E2E6FA 50%, #EEF0FC 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite;
+    border-radius: 8px;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.skeleton-text { height: 14px; margin-bottom: 10px; }
+.skeleton-card { height: 180px; border-radius: var(--radius); }
+
+/* ── Empty state upgrade ──────────────────────────────── */
+.empty-state {
+    text-align: center; padding: 3.5rem 1.5rem; color: var(--text-secondary);
+}
+.empty-state i { font-size: 3rem; color: #C7CBEE; }
+.empty-state h5 { color: var(--text-primary); margin-top: .8rem; }
+.empty-state p { max-width: 420px; margin: .4rem auto 1.2rem; }
+
+/* ── Respect reduced motion ───────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ── Print-friendly basics ────────────────────────────── */
+@media print {
+    .site-header, .site-footer, .sidebar, .topbar, .no-print { display: none !important; }
+    .main-content { margin-left: 0 !important; }
+    body { background: #fff; }
+}

@@ -1,0 +1,21 @@
+/* ── Footer ──────────────────────────────────────────── */
+.site-footer { background: var(--sidebar-dark); color: rgba(255,255,255,.65); padding: 4rem 0 1.5rem; margin-top: 4rem; }
+.site-footer h6 { color: #fff; font-size: .9rem; margin-bottom: 1.1rem; font-family: var(--font); }
+.site-footer a { color: rgba(255,255,255,.6); font-size: .87rem; display: block; margin-bottom: .5rem; }
+.site-footer a:hover { color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.08); margin-top: 3rem; padding-top: 1.5rem; font-size: .82rem; }
+.social-btn {
+    width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,.08);
+    display: inline-flex; align-items: center; justify-content: center; color: #fff; margin-right: .5rem;
+}
+.social-btn:hover { background: var(--primary); }
+.footer-newsletter { display: flex; gap: .5rem; max-width: 360px; }
+.footer-newsletter .form-control {
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+    color: #fff; border-radius: 10px;
+}
+.footer-newsletter .form-control::placeholder { color: rgba(255,255,255,.45); }
+.footer-newsletter .form-control:focus { background: rgba(255,255,255,.12); color: #fff; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(91,124,255,.25); }
+.footer-contact-item { display: flex; align-items: center; gap: .6rem; font-size: .87rem; margin-bottom: .55rem; }
+.footer-contact-item i { color: var(--primary-light); width: 18px; text-align: center; }
+

@@ -1,0 +1,96 @@
+/* ============================================================
+   JobPortal Design System — Brand Tokens
+   Primary Blue #2447F5 | Primary Purple #7138ED | Deep Navy #10113D
+   Page BG #F5F6FC | Card #FFFFFF | Lavender #EEEAFE
+   ============================================================ */
+
+:root {
+    /* Brand */
+    --primary: #2447F5;
+    --primary-dark: #1B33C4;
+    --primary-light: #5B7CFF;
+    --secondary: #7138ED;
+    --secondary-dark: #5B2BC4;
+    --accent: #EEEAFE;          /* lavender surface */
+    --accent-strong: #7138ED;   /* readable accent text/icon color */
+
+    /* Neutrals */
+    --sidebar-dark: #10113D;
+    --sidebar-darker: #0A0B2E;
+    --page-bg: #F5F6FC;
+    --card-bg: #FFFFFF;
+    --text-primary: #101828;
+    --text-secondary: #667085;
+    --border: #E4E7EC;
+
+    /* Status */
+    --success: #16A34A;
+    --warning: #F59E0B;
+    --danger: #DC2626;
+    --info: #3B82F6;
+
+    /* Radius */
+    --radius: 14px;
+    --radius-sm: 10px;
+    --radius-lg: 20px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(16, 17, 61, .06);
+    --shadow: 0 4px 16px rgba(16, 17, 61, .07);
+    --shadow-lg: 0 12px 32px rgba(36, 71, 245, .12);
+    --shadow-brand: 0 10px 28px rgba(36, 71, 245, .28);
+
+    /* Gradients — primary CTAs only */
+    --gradient: linear-gradient(135deg, #2447F5 0%, #7138ED 100%);
+    --gradient-soft: linear-gradient(135deg, rgba(36,71,245,.08) 0%, rgba(113,56,237,.08) 100%);
+    --gradient-hero: linear-gradient(160deg, #10113D 0%, #1B1E5C 55%, #2447F5 135%);
+
+    /* Type */
+    --font: 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
+    --font-display: 'Poppins', 'Inter', system-ui, sans-serif;
+
+    /* Spacing scale (4px base) */
+    --space-1: .25rem;
+    --space-2: .5rem;
+    --space-3: .75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+
+    /* Fluid type scale */
+    --fs-hero: clamp(2.5rem, 5vw, 3.25rem);        /* 40–52px */
+    --fs-page-title: clamp(1.75rem, 3vw, 2.25rem);/* 28–36px */
+    --fs-section: clamp(1.5rem, 2.6vw, 1.75rem);   /* 24–28px */
+    --fs-card-title: clamp(1rem, 1.6vw, 1.25rem);  /* 16–20px */
+    --fs-body: clamp(.875rem, 1.2vw, 1rem);        /* 14–16px */
+    --fs-small: .875rem;                           /* 14px */
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: var(--font);
+    background: var(--page-bg);
+    color: var(--text-primary);
+    font-size: var(--fs-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,h2,h3,h4,h5,h6 {
+    font-family: var(--font-display);
+    font-weight: 700; color: var(--text-primary); letter-spacing: -.02em;
+}
+
+/* Fluid type utilities — no sub-12px text anywhere */
+.type-hero { font-size: var(--fs-hero); line-height: 1.12; }
+.type-page-title { font-size: var(--fs-page-title); line-height: 1.2; }
+.type-section { font-size: var(--fs-section); line-height: 1.25; }
+.type-card-title { font-size: var(--fs-card-title); line-height: 1.3; }
+.type-body { font-size: var(--fs-body); }
+.type-small { font-size: var(--fs-small); }
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--primary-dark); }
